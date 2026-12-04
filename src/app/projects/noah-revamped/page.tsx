@@ -31,6 +31,7 @@ export default function ProjectPage() {
         <Image
           alt="project preview for the Project NOAH, Revamped!"
           src={coverPhoto}
+          sizes="(min-width: 1152px) 1088px, calc(100vw - 64px)"
           placeholder="blur"
           loading="eager"
           fetchPriority="high"
@@ -296,6 +297,7 @@ export default function ProjectPage() {
                       alt="project preview for the Project NOAH, Revamped!"
                       className="object-contain lg:object-cover w-full h-full"
                       src={oldLanding}
+                      sizes="(min-width: 1024px) 615px, calc(100vw - 64px)"
                     />
                   </div>
                   <p className="text-tuna/60 py-2 text-justify">
@@ -318,6 +320,7 @@ export default function ProjectPage() {
                         alt="Photo of airplane pilots in a cockpit, likened to the user segment that are comfortable with complexity"
                         className="object-contain lg:object-cover flex-grow h-full"
                         src={technicalUsers}
+                        sizes="(min-width: 1024px) 300px, calc(100vw - 64px)"
                       />
                     </div>
                     <div>
@@ -326,6 +329,7 @@ export default function ProjectPage() {
                         alt="Photo of airplane passengers, likened to the user segment that do not need to deal with the complexities of flying"
                         className="object-contain lg:object-cover flex-grow h-full"
                         src={nonTechnicalUsers}
+                        sizes="(min-width: 1024px) 300px, calc(100vw - 64px)"
                       />
                     </div>
                   </div>
@@ -354,6 +358,7 @@ export default function ProjectPage() {
                       alt="Screenshot of the old NOAH web app"
                       className="object-contain lg:object-cover w-full h-full"
                       src={oldStormSurges}
+                      sizes="(min-width: 1024px) 615px, calc(100vw - 64px)"
                     />
                   </div>
                 </article>

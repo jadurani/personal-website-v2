@@ -91,6 +91,7 @@ export default function ProjectPage() {
         <Image
           alt="Kalinga showing hospitals near Pasig City on a map"
           src={cover}
+          sizes="(min-width: 1152px) 1088px, calc(100vw - 64px)"
           placeholder="blur"
           loading="eager"
           fetchPriority="high"
@@ -160,6 +161,7 @@ export default function ProjectPage() {
                   <Image
                     alt="Browser at www.philhealth.gov.ph/partners/providers/institutional/map/ showing 'Oops! Page Not Found'"
                     src={philhealthMap404}
+                    sizes="(min-width: 1024px) 615px, calc(100vw - 64px)"
                     placeholder="blur"
                     className="w-full h-auto"
                   />
@@ -178,6 +180,7 @@ export default function ProjectPage() {
                 <Image
                   alt="Kalinga's first screen: choose what you need from 21 plain-language needs in four groups"
                   src={desktopNeedsShot}
+                  sizes="(min-width: 1024px) 615px, calc(100vw - 64px)"
                   placeholder="blur"
                   className="w-full h-auto py-2.5"
                 />
@@ -376,6 +379,7 @@ export default function ProjectPage() {
                     key={shot.alt}
                     alt={shot.alt}
                     src={shot.src}
+                    sizes="(min-width: 1024px) 296px, (min-width: 640px) calc(50vw - 44px), calc(100vw - 64px)"
                     placeholder="blur"
                     className="w-full h-auto"
                   />
