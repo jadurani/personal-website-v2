@@ -37,21 +37,15 @@ const clearEnv = () => {
   for (const name of NAMES) vi.stubEnv(name, undefined as unknown as string);
 };
 
-test("an empty new env var falls back to the old NEXT_PUBLIC_ name", async () => {
+test("the old NEXT_PUBLIC_ names are no longer read", async () => {
   clearEnv();
-  vi.stubEnv("SPREADSHEET_ID", "");
   vi.stubEnv("NEXT_PUBLIC_SPREADSHEET_ID", "old-sheet-id");
-  vi.stubEnv("SHEET_ID", "");
   vi.stubEnv("NEXT_PUBLIC_SHEET_ID", "0");
-  vi.stubEnv("GOOGLE_CLIENT_EMAIL", "");
   vi.stubEnv("NEXT_PUBLIC_GOOGLE_CLIENT_EMAIL", "bot@example.com");
   vi.stubEnv("GOOGLE_SERVICE_PRIVATE_KEY", "key");
-  const { GoogleSpreadsheet } = await import("google-spreadsheet");
   const { appendInquiryRow } = await import("./sheet");
-  await appendInquiryRow(["a", "b", "c"]);
-  expect(GoogleSpreadsheet).toHaveBeenLastCalledWith(
-    "old-sheet-id",
-    expect.anything()
+  await expect(appendInquiryRow(["a", "b", "c"])).rejects.toThrow(
+    "Google Sheet is not configured"
   );
 });
 
