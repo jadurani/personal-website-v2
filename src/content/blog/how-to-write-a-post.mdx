@@ -1,0 +1,81 @@
+export const metadata = {
+  title: "How to write a post",
+  date: "2026-12-05",
+  description:
+    "A guide to the blog's post format: where files go, the metadata each post needs, drafts, and the Markdown that renders well.",
+  draft: true,
+};
+
+This is an example post. It is a draft, so it never appears on the live site.
+Read it with `npm run dev` at `/blog/how-to-write-a-post`, then delete it or
+keep it as a reference.
+
+## Where posts live
+
+Each post is one file in `src/content/blog/`. The file name is the URL, so
+`my-first-post.mdx` becomes `/blog/my-first-post`. Use lower case and hyphens.
+
+## The metadata block
+
+Every post starts with an `export const metadata` block (MDX's version of
+frontmatter):
+
+```js
+export const metadata = {
+  title: "My first post",
+  date: "2026-12-05", // YYYY-MM-DD; the list is sorted newest first
+  description: "One or two sentences about the post, for search results.",
+  draft: true, // remove or set to false to publish
+};
+```
+
+- **title** is the page heading and the browser tab title.
+- **date** decides the order on `/blog`.
+- **description** shows under the title on `/blog` and in search results and
+  link previews. Describe the post, not the author.
+- **draft: true** hides the post in production: it is left out of `/blog`, its
+  URL returns 404, and it is not in the sitemap. In `npm run dev` drafts still
+  show, marked "Draft", so they can be previewed.
+
+Do not start the post with a `#` heading: the title above is already the page's
+only `h1`. Start sections at `##`.
+
+## What renders well
+
+Paragraphs, **bold**, _italics_ and [links](/projects) work as usual.
+
+### Lists
+
+1. Numbered lists
+2. and bullet lists
+
+- both get the site's body text style.
+
+> Block quotes get a verdigris rule on the left.
+
+Inline code like `npm run build` and fenced code blocks:
+
+```ts
+export function greet(name: string) {
+  return `Hello, ${name}!`;
+}
+```
+
+Long lines in code blocks scroll sideways inside the block instead of
+stretching the page.
+
+---
+
+## Images and components
+
+MDX can import React components. For images, use `next/image` with a static
+import so the build sizes and optimizes them:
+
+```mdx
+import Image from "next/image";
+import cover from "@assets/images/blog/my-first-post/cover.webp";
+
+<Image src={cover} alt="What the image shows" />
+```
+
+Element styles live in `src/mdx-components.tsx`.

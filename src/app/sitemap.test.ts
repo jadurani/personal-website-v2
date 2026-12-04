@@ -1,9 +1,17 @@
+import { getPosts } from "@lib/blog";
 import { PROJECTS } from "@lib/projects.contant";
-import { expect, test } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import sitemap from "./sitemap";
 
-test("lists the main pages and every project on the live domain", () => {
-  const urls = sitemap().map((entry) => entry.url);
+// The real loader imports .mdx files, which only Next can compile.
+vi.mock("@lib/blog", () => ({ getPosts: vi.fn() }));
+
+beforeEach(() => {
+  vi.mocked(getPosts).mockResolvedValue([]);
+});
+
+test("lists the main pages and every project on the live domain", async () => {
+  const urls = (await sitemap()).map((entry) => entry.url);
   expect(urls).toEqual(
     expect.arrayContaining([
       "https://www.jadurani.me",
@@ -13,4 +21,30 @@ test("lists the main pages and every project on the live domain", () => {
     ])
   );
   expect(new Set(urls).size).toBe(urls.length);
+});
+
+test("lists the blog and each published post", async () => {
+  vi.mocked(getPosts).mockResolvedValue([
+    {
+      slug: "first-post",
+      title: "First post",
+      date: "2026-12-05",
+      description: "About the first post.",
+    },
+  ]);
+  const entries = await sitemap();
+  const urls = entries.map((entry) => entry.url);
+  expect(urls).toContain("https://www.jadurani.me/blog");
+  expect(urls).toContain("https://www.jadurani.me/blog/first-post");
+  expect(
+    entries.find((e) => e.url.endsWith("/blog/first-post"))?.lastModified
+  ).toBe("2026-12-05");
+  // Drafts never reach the sitemap: getPosts() already leaves them out in
+  // production, so the sitemap must not ask for them.
+  expect(getPosts).toHaveBeenCalledWith();
+});
+
+test("leaves the blog out while there are no published posts", async () => {
+  const urls = (await sitemap()).map((entry) => entry.url);
+  expect(urls.some((url) => url.includes("/blog"))).toBe(false);
 });
