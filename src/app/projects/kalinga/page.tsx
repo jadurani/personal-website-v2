@@ -24,7 +24,7 @@ const LIVE_URL = "https://kalinga-philhealth-maps.pages.dev";
 export const metadata: Metadata = {
   title: "Kalinga | Jadurani Davalos",
   description:
-    "Find PhilHealth-accredited facilities near you: parsed by category and geotagged so they can be searched by need and location. Independent project, built with an AI coding agent.",
+    "Find PhilHealth-accredited facilities near you: parsed by category and geotagged so they can be searched by need and location. An independent project.",
 };
 
 const DESKTOP_SHOTS = [
