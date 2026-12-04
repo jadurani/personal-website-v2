@@ -1,3 +1,5 @@
+import createMDX from "@next/mdx";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // PostHog's /ingest endpoints use trailing slashes; don't redirect them.
@@ -28,4 +30,8 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+// Compiles .mdx imports: blog posts in src/content/blog, styled by
+// src/mdx-components.tsx.
+const withMDX = createMDX();
+
+export default withMDX(nextConfig);
