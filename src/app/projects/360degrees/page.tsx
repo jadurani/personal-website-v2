@@ -29,6 +29,7 @@ export default function ProjectPage() {
         <Image
           alt="project preview for 360degrees website"
           src={coverPhoto}
+          sizes="(min-width: 1152px) 1088px, calc(100vw - 64px)"
           placeholder="blur"
           loading="eager"
           fetchPriority="high"
@@ -158,6 +159,7 @@ export default function ProjectPage() {
                   alt="Screenshot of the old 360degrees website landing page"
                   className="object-contain lg:object-cover w-full h-full"
                   src={oldLanding}
+                  sizes="(min-width: 1024px) 615px, calc(100vw - 64px)"
                   placeholder="blur"
                 />
               </div>

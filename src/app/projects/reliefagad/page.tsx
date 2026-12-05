@@ -31,6 +31,7 @@ export default function ProjectPage() {
         <Image
           alt="project preview for ReliefAgad"
           src={coverPhoto}
+          sizes="(min-width: 1152px) 1088px, calc(100vw - 64px)"
           placeholder="blur"
           loading="eager"
           fetchPriority="high"

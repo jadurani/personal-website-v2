@@ -29,6 +29,7 @@ export default function ProjectsPage() {
                 width={512}
                 height={512}
                 src={proj.thumbnailSrc}
+                sizes="(min-width: 1152px) 512px, (min-width: 768px) calc(50vw - 64px), calc(100vw - 64px)"
                 placeholder="blur"
                 loading={idx === 0 ? "eager" : "lazy"}
                 fetchPriority={idx === 0 ? "high" : "auto"}

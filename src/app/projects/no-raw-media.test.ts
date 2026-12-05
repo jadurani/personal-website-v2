@@ -33,11 +33,17 @@ describe.each(pages.map((p) => [path.basename(path.dirname(p)), p]))(
       expect(cover).toMatch(/fetchPriority="high"/);
       expect(cover).not.toMatch(/\bpriority\b(?!=)/);
     });
+
+    test("the cover image tells the browser how wide it renders", () => {
+      const cover = imageTags(source)[0];
+      expect(cover).toMatch(/\ssizes="[^"]+"/);
+    });
   }
 );
 
-test("project list thumbnails show a blurred preview and the first loads first", () => {
+test("project list thumbnails show a blurred preview, the first loads first and all declare sizes", () => {
   const [thumb] = imageTags(read(path.join(projectsDir, "page.tsx")));
   expect(thumb).toMatch(/placeholder="blur"/);
   expect(thumb).toMatch(/loading=\{idx === 0 \? "eager" : "lazy"\}/);
+  expect(thumb).toMatch(/\ssizes="[^"]+"/);
 });
