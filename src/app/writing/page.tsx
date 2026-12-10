@@ -1,4 +1,3 @@
-import { NavBar } from "@components/NavBar/NavBar";
 import { formatPostDate, getPosts } from "@lib/writing";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -14,8 +13,6 @@ export default async function WritingPage() {
 
   return (
     <>
-      <NavBar />
-
       <main className="max-w-3xl container mx-auto px-8 pb-16">
         <h1 className="text-h2 md:text-h1 font-heading font-bold pb-8 border-b-2 border-tuna/5">
           Writing

@@ -2,7 +2,6 @@
 
 import { Button } from "@components/Button/Button";
 import ContactPrompt from "@components/ContactPrompt/ContactPrompt";
-import { NavBar } from "@components/NavBar/NavBar";
 import { TagPills } from "@components/ProjectMeta/ProjectMeta";
 import { formatLaunched, PROJECTS } from "@lib/projects.contant";
 import Image from "next/image";
@@ -14,8 +13,6 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <NavBar></NavBar>
-
       <main className="max-w-6xl container mx-auto">
         <h1 className="sr-only">Projects</h1>
 

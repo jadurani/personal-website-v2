@@ -1,5 +1,6 @@
 import { readdir } from "node:fs/promises";
 import path from "node:path";
+import { navLinks, type NavLink } from "./nav-links";
 
 /** What each post exports as `export const metadata = { ... }`. */
 export type PostMetadata = {
@@ -76,4 +77,9 @@ export function formatPostDate(date: string): string {
     day: "numeric",
     timeZone: "UTC",
   });
+}
+
+/** The menu links, with Writing only when at least one post is listed. */
+export async function getNavLinks(): Promise<NavLink[]> {
+  return navLinks({ hasWriting: (await getPosts()).length > 0 });
 }

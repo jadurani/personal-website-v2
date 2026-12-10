@@ -6,7 +6,6 @@ import oldStormSurges from "@assets/images/portfolio/noah-revamped/old-noah-stor
 import previewMaypasokba from "@assets/images/portfolio/noah-revamped/preview-maypasokba.webp";
 import LoopingVideo from "@components/LoopingVideo/LoopingVideo";
 import ContactPrompt from "@components/ContactPrompt/ContactPrompt";
-import { NavBar } from "@components/NavBar/NavBar";
 import { ProjectNav } from "@components/ProjectNav/ProjectNav";
 import { findNextPrevProjects } from "@lib/find-page-nav";
 import { Metadata } from "next";
@@ -24,8 +23,6 @@ export default function ProjectPage() {
 
   return (
     <>
-      <NavBar></NavBar>
-
       <main className="max-w-6xl container mx-auto px-8">
         {/* hero */}
         <Image

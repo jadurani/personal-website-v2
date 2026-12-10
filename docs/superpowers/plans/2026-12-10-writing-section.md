@@ -56,3 +56,7 @@
 - [ ] **Step 3: Implement** the interfaces above; Footer becomes `async` and uses `getNavLinks()`; stories pass `navLinks({ hasWriting: true })`.
 - [ ] **Step 4: Verify** `npm test`, `npx tsc --noEmit`, `npm run lint` (0 errors), `npm run build`, `npm run build-storybook` (delete output). Browser at 1280/375 on `next start`: production build has no Writing item; with the example post flipped to `draft: false` locally (not committed), the item shows in header, mobile menu and footer, is active on a post, and `/blog` and `/blog/how-to-write-a-post` redirect.
 - [ ] **Step 5: Commit** `feat: add writing to the menu once a post is published`.
+
+## Rulings during execution
+
+- Task 2: `src/app/page.tsx` and `src/app/projects/page.tsx` are client components, so an async server `NavBar` (and `node:fs`) can't be imported there; the build failed. `NavBar` stays one client component taking `links`, rendered once in `src/app/layout.tsx` beside `Footer`; the per-page `<NavBar>` lines are removed. Same DOM order (it was always first). Side effect: the 404 page now has the menu too.

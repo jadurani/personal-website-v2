@@ -1,9 +1,9 @@
 import { FontBody } from "@lib/fonts";
-import { NAV_LINKS } from "@lib/nav-links";
+import type { NavLink } from "@lib/nav-links";
 import { SocialLinks } from "@components/SocialLinks/SocialLinks";
 import Link from "next/link";
 
-const Footer = () => (
+const Footer = ({ links }: { links: NavLink[] }) => (
   <footer className={`w-screen bg-tuna text-white ${FontBody.variable}`}>
     <div className="container max-w-6xl mx-auto p-8 flex flex-col md:flex-row items-center justify-between">
       <nav className="flex flex-col md:flex-row items-center">
@@ -15,7 +15,7 @@ const Footer = () => (
         </Link>
 
         <ul className="md:ml-16 flex items-center flex-col md:flex-row gap-4 mt-5 md:mt-auto">
-          {NAV_LINKS.map((navLink, idx) => (
+          {links.map((navLink, idx) => (
             <li key={idx} className="p-4 text-center ">
               <Link
                 href={navLink.path}
