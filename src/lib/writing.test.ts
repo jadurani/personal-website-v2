@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { formatPostDate, listPosts } from "./blog";
+import { formatPostDate, listPosts } from "./writing";
 
 const meta = (date: string, draft = false) => ({
   title: `Post from ${date}`,

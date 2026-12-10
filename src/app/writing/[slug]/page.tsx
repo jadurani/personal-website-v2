@@ -1,5 +1,5 @@
 import { NavBar } from "@components/NavBar/NavBar";
-import { formatPostDate, getPost, getPosts, importPost } from "@lib/blog";
+import { formatPostDate, getPost, getPosts, importPost } from "@lib/writing";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata(
-  props: PageProps<"/blog/[slug]">
+  props: PageProps<"/writing/[slug]">
 ): Promise<Metadata> {
   const { slug } = await props.params;
   const post = await getPost(slug);
@@ -25,7 +25,9 @@ export async function generateMetadata(
   };
 }
 
-export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
+export default async function WritingPostPage(
+  props: PageProps<"/writing/[slug]">
+) {
   const { slug } = await props.params;
   const post = await getPost(slug);
   if (!post) notFound();
@@ -58,7 +60,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
         </article>
 
         <p className="pt-12">
-          <Link href="/blog">&larr; All posts</Link>
+          <Link href="/writing">&larr; All posts</Link>
         </p>
       </main>
     </>

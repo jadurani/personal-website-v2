@@ -15,7 +15,7 @@ export type Post = PostMetadata & { slug: string };
 
 type PostFile = { file: string; metadata: Partial<PostMetadata> };
 
-const POSTS_DIR = path.join(process.cwd(), "src/content/blog");
+const POSTS_DIR = path.join(process.cwd(), "src/content/writing");
 
 /**
  * Turns the raw `.mdx` files into the list of posts to show: slug from the
@@ -31,7 +31,7 @@ export function listPosts(
       const { title, date, description } = metadata;
       if (!title || !date || !description) {
         throw new Error(
-          `src/content/blog/${file} needs \`export const metadata = { title, date, description }\`.`
+          `src/content/writing/${file} needs \`export const metadata = { title, date, description }\`.`
         );
       }
       return { slug: file.replace(/\.mdx$/, ""), ...metadata } as Post;
@@ -45,7 +45,7 @@ export function listPosts(
 /** Imports a post's compiled MDX module (its content and metadata). */
 export function importPost(slug: string) {
   // The .mdx extension must be spelled out so the bundler can find the files.
-  return import(`../content/blog/${slug}.mdx`);
+  return import(`../content/writing/${slug}.mdx`);
 }
 
 /** Every post to publish. Drafts are included only outside production. */

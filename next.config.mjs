@@ -26,11 +26,14 @@ const nextConfig = {
         destination: "/projects/:slug*",
         permanent: true,
       },
+      // The writing section was briefly called the blog.
+      { source: "/blog", destination: "/writing", permanent: true },
+      { source: "/blog/:slug", destination: "/writing/:slug", permanent: true },
     ];
   },
 };
 
-// Compiles .mdx imports: blog posts in src/content/blog, styled by
+// Compiles .mdx imports: posts in src/content/writing, styled by
 // src/mdx-components.tsx.
 const withMDX = createMDX();
 

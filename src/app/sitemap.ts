@@ -1,4 +1,4 @@
-import { getPosts } from "@lib/blog";
+import { getPosts } from "@lib/writing";
 import { PROJECTS } from "@lib/projects.contant";
 import type { MetadataRoute } from "next";
 
@@ -13,14 +13,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   // getPosts() leaves drafts out in production builds.
   const posts = await getPosts();
-  const blog: MetadataRoute.Sitemap = posts.length
+  const writing: MetadataRoute.Sitemap = posts.length
     ? [
-        { url: `${SITE}/blog` },
+        { url: `${SITE}/writing` },
         ...posts.map((post) => ({
-          url: `${SITE}/blog/${post.slug}`,
+          url: `${SITE}/writing/${post.slug}`,
           lastModified: post.date,
         })),
       ]
     : [];
-  return [...paths.map((path) => ({ url: `${SITE}${path}` })), ...blog];
+  return [...paths.map((path) => ({ url: `${SITE}${path}` })), ...writing];
 }

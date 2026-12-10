@@ -8,7 +8,7 @@ const LINK_CLASS =
   "text-verdigris-shadow underline underline-offset-2 border-b-0 hover:text-verdigris";
 
 // Required by @next/mdx in the App Router. Maps the HTML that Markdown
-// produces to the site's type scale and colors, so blog posts match the
+// produces to the site's type scale and colors, so posts in Writing match the
 // project pages.
 const components: MDXComponents = {
   a: ({ href = "", ...props }) =>
