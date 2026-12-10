@@ -1,6 +1,7 @@
 import { formatPostDate, getPosts } from "@lib/writing";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Writing | Jadurani Davalos",
@@ -10,6 +11,8 @@ export const metadata: Metadata = {
 
 export default async function WritingPage() {
   const posts = await getPosts();
+  // Nothing published yet: don't show an empty page (old /blog links land here).
+  if (posts.length === 0) notFound();
 
   return (
     <>
@@ -18,38 +21,32 @@ export default async function WritingPage() {
           Writing
         </h1>
 
-        {posts.length === 0 ? (
-          <p className="py-8 text-tuna/60">No posts yet.</p>
-        ) : (
-          <ul>
-            {posts.map((post) => (
-              <li key={post.slug} className="py-8 border-b-2 border-tuna/5">
-                <article>
-                  <h2 className="font-heading font-bold text-h4 md:text-h3 leading-tight">
-                    <Link
-                      href={`/writing/${post.slug}`}
-                      className="text-tuna hover:text-verdigris-shadow">
-                      {post.title}
-                    </Link>
-                  </h2>
-                  <p className="pt-2 text-body2 text-tuna/60">
-                    <time dateTime={post.date}>
-                      {formatPostDate(post.date)}
-                    </time>
-                    {post.draft && (
-                      <span className="ml-3 uppercase tracking-wide text-error">
-                        Draft
-                      </span>
-                    )}
-                  </p>
-                  <p className="pt-3 leading-loose text-tuna/80">
-                    {post.description}
-                  </p>
-                </article>
-              </li>
-            ))}
-          </ul>
-        )}
+        <ul>
+          {posts.map((post) => (
+            <li key={post.slug} className="py-8 border-b-2 border-tuna/5">
+              <article>
+                <h2 className="font-heading font-bold text-h4 md:text-h3 leading-tight">
+                  <Link
+                    href={`/writing/${post.slug}`}
+                    className="text-tuna hover:text-verdigris-shadow">
+                    {post.title}
+                  </Link>
+                </h2>
+                <p className="pt-2 text-body2 text-tuna/60">
+                  <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+                  {post.draft && (
+                    <span className="ml-3 uppercase tracking-wide text-error">
+                      Draft
+                    </span>
+                  )}
+                </p>
+                <p className="pt-3 leading-loose text-tuna/80">
+                  {post.description}
+                </p>
+              </article>
+            </li>
+          ))}
+        </ul>
       </main>
     </>
   );

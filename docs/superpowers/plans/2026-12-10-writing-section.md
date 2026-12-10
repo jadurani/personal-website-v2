@@ -60,3 +60,5 @@
 ## Rulings during execution
 
 - Task 2: `src/app/page.tsx` and `src/app/projects/page.tsx` are client components, so an async server `NavBar` (and `node:fs`) can't be imported there; the build failed. `NavBar` stays one client component taking `links`, rendered once in `src/app/layout.tsx` beside `Footer`; the per-page `<NavBar>` lines are removed. Same DOM order (it was always first). Side effect: the 404 page now has the menu too.
+- Final review: fixed the phone menu staying open after back/forward (NavBar now stays mounted in the layout) — `NavBar.test.tsx` RED→GREEN. Fixed `/writing` showing an empty page that `/blog` redirects to: it is now a 404 until a post is published — `writing/page.test.tsx` RED→GREEN. Suite 84/84.
+- Deferred minor: post link previews (Open Graph) still use the site-wide title, like the project pages.

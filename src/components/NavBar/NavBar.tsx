@@ -25,7 +25,12 @@ export const NavBar = ({
   const isActive = (path: string) =>
     path === "/" ? currentPath === "/" : currentPath?.startsWith(path);
 
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // The menu belongs to the page it was opened on, so it closes by itself
+  // when the page changes (back button, links), since this NavBar stays mounted.
+  const [menuOpenedOn, setMenuOpenedOn] = useState<string | null>(null);
+  const isMenuOpen = menuOpenedOn !== null && menuOpenedOn === pathname;
+  const setIsMenuOpen = (open: boolean) =>
+    setMenuOpenedOn(open ? pathname : null);
   const [isTransparent, setIsTransparent] = useState(true);
 
   useEffect(() => {
