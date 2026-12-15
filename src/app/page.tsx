@@ -3,7 +3,6 @@
 import devImage from "@assets/images/home/jadurani-davalos.webp";
 import { Button } from "@components/Button/Button";
 import ContactPrompt from "@components/ContactPrompt/ContactPrompt";
-import { NavBar } from "@components/NavBar/NavBar";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import posthog from "posthog-js";
@@ -13,8 +12,6 @@ export default function Home() {
 
   return (
     <>
-      <NavBar></NavBar>
-
       <main>
         <div className="max-w-6xl px-8 container mx-auto md:mb-16 lg:my-16 relative py-12">
           <div className="relative w-full max-w-4xl">

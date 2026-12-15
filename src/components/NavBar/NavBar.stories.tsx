@@ -1,13 +1,16 @@
-import { NAV_LINKS } from "@lib/nav-links";
+import { navLinks } from "@lib/nav-links";
 import type { Meta, StoryObj } from "@storybook/nextjs";
 import { NavBar } from "./NavBar";
+
+const links = navLinks({ hasWriting: true });
 
 const meta = {
   title: "Nav/NavBar",
   component: NavBar,
+  args: { links },
   argTypes: {
     activeRoute: {
-      options: NAV_LINKS.map((l) => l.path),
+      options: links.map((l) => l.path),
       control: { type: "radio" },
     },
   },

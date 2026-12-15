@@ -4,24 +4,33 @@ import menuCloseIcon from "@assets/icons/icon-close-menu.svg";
 import menuIcon from "@assets/icons/icon-menu.svg";
 
 import { SocialLinks } from "@components/SocialLinks/SocialLinks";
-import { NAV_LINKS } from "@lib/nav-links";
+import type { NavLink } from "@lib/nav-links";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-interface NavBarProps {
+export interface NavBarProps {
+  links: NavLink[];
   activeRoute?: string;
 }
 
-export const NavBar = ({ activeRoute: activeRouteProp }: NavBarProps) => {
+export const NavBar = ({
+  links,
+  activeRoute: activeRouteProp,
+}: NavBarProps) => {
   const pathname = usePathname();
   const currentPath = activeRouteProp ?? pathname;
   // "/projects/foo" keeps "Projects" active; "/" only matches exactly
   const isActive = (path: string) =>
     path === "/" ? currentPath === "/" : currentPath?.startsWith(path);
 
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // The menu belongs to the page it was opened on, so it closes by itself
+  // when the page changes (back button, links), since this NavBar stays mounted.
+  const [menuOpenedOn, setMenuOpenedOn] = useState<string | null>(null);
+  const isMenuOpen = menuOpenedOn !== null && menuOpenedOn === pathname;
+  const setIsMenuOpen = (open: boolean) =>
+    setMenuOpenedOn(open ? pathname : null);
   const [isTransparent, setIsTransparent] = useState(true);
 
   useEffect(() => {
@@ -63,7 +72,7 @@ export const NavBar = ({ activeRoute: activeRouteProp }: NavBarProps) => {
             </button>
 
             <ul className="py-4 hidden md:flex md:gap-8 justify-stretch items-center">
-              {NAV_LINKS.map((navLink, idx) => (
+              {links.map((navLink, idx) => (
                 <li key={idx}>
                   <Link
                     href={navLink.path}
@@ -88,7 +97,7 @@ export const NavBar = ({ activeRoute: activeRouteProp }: NavBarProps) => {
             </div>
 
             <ul>
-              {NAV_LINKS.map((navLink, idx) => (
+              {links.map((navLink, idx) => (
                 <li
                   key={idx}
                   onClick={() => setIsMenuOpen(false)}

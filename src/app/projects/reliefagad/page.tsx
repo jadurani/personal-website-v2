@@ -4,7 +4,6 @@ import preview2 from "@assets/images/portfolio/reliefagad/ra-preview-2.png";
 import preview3 from "@assets/images/portfolio/reliefagad/ra-preview-3.png";
 import preview4 from "@assets/images/portfolio/reliefagad/ra-preview-4.png";
 import ContactPrompt from "@components/ContactPrompt/ContactPrompt";
-import { NavBar } from "@components/NavBar/NavBar";
 import { ProjectNav } from "@components/ProjectNav/ProjectNav";
 import { ProjectMeta } from "@components/ProjectMeta/ProjectMeta";
 import { findNextPrevProjects } from "@lib/find-page-nav";
@@ -25,7 +24,6 @@ export default function ProjectPage() {
 
   return (
     <>
-      <NavBar></NavBar>
       <main className="max-w-6xl container mx-auto px-8">
         {/* hero */}
         <Image

@@ -1,7 +1,6 @@
 import coverPhoto from "@assets/images/portfolio/360degrees/360degrees-page-cover.webp";
 import oldLanding from "@assets/images/portfolio/360degrees/old-360degrees-landing.jpg";
 import ContactPrompt from "@components/ContactPrompt/ContactPrompt";
-import { NavBar } from "@components/NavBar/NavBar";
 import { ProjectNav } from "@components/ProjectNav/ProjectNav";
 import { ProjectMeta } from "@components/ProjectMeta/ProjectMeta";
 import { findNextPrevProjects } from "@lib/find-page-nav";
@@ -22,8 +21,6 @@ export default function ProjectPage() {
 
   return (
     <>
-      <NavBar></NavBar>
-
       <main className="max-w-6xl container mx-auto px-8">
         {/* hero */}
         <Image

@@ -11,7 +11,6 @@ import mobileResultsShot from "@assets/images/portfolio/kalinga/08-mobile-result
 import mobileDetailsShot from "@assets/images/portfolio/kalinga/09-mobile-details.webp";
 import desktopHoverApproximateShot from "@assets/images/portfolio/kalinga/10-desktop-hover-approximate.webp";
 import ContactPrompt from "@components/ContactPrompt/ContactPrompt";
-import { NavBar } from "@components/NavBar/NavBar";
 import { ProjectMeta } from "@components/ProjectMeta/ProjectMeta";
 import { ProjectNav } from "@components/ProjectNav/ProjectNav";
 import { findNextPrevProjects } from "@lib/find-page-nav";
@@ -84,8 +83,6 @@ export default function ProjectPage() {
 
   return (
     <>
-      <NavBar></NavBar>
-
       <main className="max-w-6xl container mx-auto px-8">
         {/* hero */}
         <Image
